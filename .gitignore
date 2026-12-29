@@ -1,0 +1,15 @@
+node_modules
+.next
+.env*
+!.env.example
+package/
+*.tgz
+*.zip
+*.tsbuildinfo
+test-results
+playwright-report
+supabase/.temp
+supabase/.branches
+
+*.log
+next-env.d.ts
