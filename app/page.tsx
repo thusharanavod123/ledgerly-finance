@@ -125,6 +125,16 @@ export default function Page() {
         </article>
       </main>
     );
+  if (process.env.NEXT_PUBLIC_LOCAL_DEMO === "1" && !session)
+    return <div className="gate"><section>{brand}<h1>Explore Ledgerly</h1></section>
+      <article><h2>Fictional Studio</h2><p>This temporary demo uses simulated services. Use fictional information only.</p>
+      <Button disabled={busy} onClick={async()=>{
+        wait(true)
+        try {
+          const {error}=await auth.signUp({email:"demo@example.test", password:crypto.randomUUID()})
+          if(error) throw error
+        } catch {say("Demo unavailable. Restart the demo server.")} finally {wait(false)}
+      }}>Open demo</Button><p role="status">{notice}</p></article></div>
   if (session && mode !== "New password")
     return <Work key={session.user.id} session={session} />;
   async function submit(e: FormEvent<HTMLFormElement>) {

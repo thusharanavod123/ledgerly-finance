@@ -44,6 +44,9 @@ http
         };
       users.set(id, user);
       await db.query("insert into auth.users values ($1)", [id]);
+      if (process.env.LOCAL_DEMO === "1" && user.email === "demo@example.test") {
+        await db.exec(readFileSync("supabase/seed.sql","utf8").replace("where email='demo@example.test'", "where id='"+id+"'"));
+      }
       return send({
         user,
         access_token: id,
